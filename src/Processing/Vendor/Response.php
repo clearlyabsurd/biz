@@ -11,7 +11,7 @@ class Response extends AbstractResponse
         preg_match_all($this->di->config['vendor']['pattern_customer'], $this->raw, $customers);
         preg_match_all($this->di->config['vendor']['pattern_customer_id'], $this->raw, $customersId);
         preg_match_all($this->di->config['vendor']['pattern_company'], $this->raw, $company);
-//        preg_match_all($this->di->config['vendor']['pattern_city'], $this->raw, $city);
+        preg_match_all($this->di->config['vendor']['pattern_city'], $this->raw, $city);
         preg_match_all($this->di->config['vendor']['pattern_count'], $this->raw, $count);
         preg_match_all($this->di->config['vendor']['pattern_quality'], $this->raw, $quality);
         preg_match_all($this->di->config['vendor']['pattern_delivery'], $this->raw, $delivery);
@@ -29,7 +29,7 @@ class Response extends AbstractResponse
                     'customer' => $customers[1][$i],
                     'customer_id' => $customersId[1][$i],
                     'company' => $company[1][$i],
-//                    'city' => $city[1][$i], // убрать
+                    'city' => $city[1][$i],
                     'count' => (int) preg_replace('/\D/','', $count[1][$i]),
                     'quality' => (float) trim($quality[1][$i]),
                     'delivery' => $deliveryItem,

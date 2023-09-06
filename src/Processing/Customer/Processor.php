@@ -6,32 +6,37 @@ use src\Common\AbstractProcessor;
 
 class Processor extends AbstractProcessor
 {
+    /**
+     * @throws \Exception
+     */
     public function process()
     {
-        $pidObj = $this->getCurrentProductId();
+        $idObj = $this->getCurrentProductId();
 
-        if (!empty($pidObj)) {
-            $request = (new Request($this->di, $pidObj['pid']))->send();
+        if (!empty($idObj)) {
+            $request = (new Request($this->di, $idObj['id']))->send();
             $response = (new Response($this->di, $request))->prepareData();
 
             if (!empty($response)) {
                 return [
                     'code' => 0,
-                    'pid' => $pidObj['pid'],
-                    'file' => $pidObj['file'],
+                    'id' => $idObj['id'],
+                    'pid' => $idObj['pid'],
+                    'sid' => $idObj['sid'],
+                    'file' => $idObj['file'],
                     'response' => $response,
                 ];
             }
         }
 
-        if (empty($pidObj) || end($this->di->config['products']) === $pidObj['pid']) {
+        if (empty($idObj) || end($this->di->config['products']) === $idObj['pid']) {
             $complete = true;
         }
 
         return array_filter([
             'code' => 1,
-            'pid' => $pidObj['pid'] ?? null,
-            'file' => $pidObj['file'] ?? null,
+            'pid' => $idObj['pid'] ?? null,
+            'file' => $idObj['file'] ?? null,
             'complete' => $complete ?? false,
             'error' => 'Response is empty.',
         ]);

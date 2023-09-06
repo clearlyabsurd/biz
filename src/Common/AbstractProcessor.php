@@ -36,6 +36,48 @@ abstract class AbstractProcessor
 
     abstract public function process();
 
+    public function getCustomersAndVendorsData(): array
+    {
+        $res = [];
+
+        foreach ($this->di->config['storeplaces'] as $key) {
+            $customerFile = $_SERVER['DOCUMENT_ROOT'] . $this->di->config['customer']['temp_dir'] . $key . '.json';
+            $vendorFile = $_SERVER['DOCUMENT_ROOT'] . $this->di->config['vendor']['temp_dir'] . $key . '.json';
+
+            if (file_exists($customerFile) && file_exists($vendorFile)) {
+                $customers = FileKeeper::loadResponse($customerFile);
+                $vendors = FileKeeper::loadResponse($vendorFile);
+
+                if (!empty($customers) && !empty($vendors)) {
+                    $id = self::separateId($key);
+                    $res[$key] = [
+                        'id' => $key,
+                        'pid' => $id['pid'],
+                        'sid' => $id['sid'],
+                        "name" => $this->di->config['products'][$id['pid']]['name'],
+                        "customer_file" => $customerFile,
+                        "vendor_file" => $vendorFile,
+                        "img" => $this->getImgLink($this->di->config['products'][$id['pid']]['img'] ?? ''),
+                        "customers" => $customers,
+                        "vendors" => $vendors,
+                    ];
+                }
+            }
+        }
+
+        return $res;
+    }
+
+    public static function separateId(string $id): array
+    {
+        $ex = explode('_', $id);
+        return [
+            'id' => $id,
+            'pid' => (int) ($ex[1] ?? 0),
+            'sid' => (int) ($ex[0] ?? 0),
+        ];
+    }
+
     protected function getCurrentProductId(string $type = 'customer'): array
     {
         $config = $this->di->config;
@@ -73,44 +115,5 @@ abstract class AbstractProcessor
         }
 
         return '';
-    }
-
-    public function getCustomersAndVendorsData(): array
-    {
-        $res = [];
-
-        foreach ($this->di->config['products'] as $key => $value) {
-            $customerFile = $_SERVER['DOCUMENT_ROOT'] . $this->di->config['customer']['temp_dir'] . $key . '.json';
-            $vendorFile = $_SERVER['DOCUMENT_ROOT'] . $this->di->config['vendor']['temp_dir'] . $key . '.json';
-
-            if (file_exists($customerFile) && file_exists($vendorFile)) {
-                $customers = FileKeeper::loadResponse($customerFile);
-                $vendors = FileKeeper::loadResponse($vendorFile);
-
-                if (!empty($customers) && !empty($vendors)) {
-                    $res[$key] = [
-                        'pid' => (int)$key,
-                        "name" => $value['name'],
-                        "customer_file" => $customerFile,
-                        "vendor_file" => $vendorFile,
-                        "img" => $this->getImgLink($value['img'] ?? ''),
-                        "customers" => $customers,
-                        "vendors" => $vendors,
-                    ];
-                }
-            }
-        }
-
-        return $res;
-    }
-
-    public static function separateId(string $id): array
-    {
-        $ex = explode('_', $id);
-        return [
-            'id' => $id,
-            'pid' => (int) ($ex[1] ?? 0),
-            'sid' => (int) ($ex[0] ?? 0),
-        ];
     }
 }

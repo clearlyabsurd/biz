@@ -16,7 +16,6 @@ abstract class AbstractResponse
         $this->raw = $raw;
 
 //         validate
-
     }
 
     public static function make(array $response)

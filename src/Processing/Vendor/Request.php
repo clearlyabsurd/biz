@@ -9,9 +9,9 @@ class Request extends AbstractRequest
 {
     private $page;
 
-    public function __construct(Di $di, int $pid, int $page = 1)
+    public function __construct(Di $di, string $id, int $page = 1)
     {
-        parent::__construct($di, $pid);
+        parent::__construct($di, $id);
         $this->page = $page;
     }
 
@@ -20,7 +20,7 @@ class Request extends AbstractRequest
         return sprintf(
             '%s/units/vendor/select?id=%s&product=%s&p=%s',
             $this->di->config['base_url'],
-            $this->di->config['products'][$this->pid]['sid'],
+            $this->sid,
             $this->pid,
             $this->page
         );

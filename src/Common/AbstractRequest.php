@@ -11,13 +11,28 @@ abstract class AbstractRequest
     /* @param Di $di */
     public $di;
 
+    /* @param string $id */
+    public $id;
+
     /* @param int $pid */
     public $pid;
 
-    public function __construct(Di $di, int $pid)
+    /* @param int $sid */
+    public $sid;
+
+    public function __construct(Di $di, string $id = null)
     {
         $this->di = $di;
-        $this->pid = $pid;
+        if ($id) {
+            if (preg_match('/\d+_\d+/', $id) === false) {
+                throw new \Exception();
+            }
+
+            $this->id = $id ?? null;
+            $ex = explode('_', $id);
+            $this->pid = (int) ($ex[1] ?? 0);
+            $this->sid = (int) ($ex[0] ?? 0);
+        }
     }
 
     public function send(): string

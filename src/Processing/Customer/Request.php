@@ -11,7 +11,7 @@ class Request extends AbstractRequest
         return sprintf(
             '%s/units/vendor/findcustomer/?id=%s&product=%s',
             $this->di->config['base_url'],
-            $this->di->config['products'][$this->pid]['sid'],
+            $this->sid,
             $this->pid
         );
     }

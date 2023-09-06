@@ -10,6 +10,7 @@ echo '<table border="0" cellpadding="1" cellspacing="1" style="width:70%;">
         <tr bgcolor="green" style="border: 1px solid green; color: white; margin: 5px 5px">
             <td>product</td>
             <td></td>
+            <td>city</td>
             <td>company</td>
             <td>count</td>
             <td>quality</td>
@@ -24,7 +25,11 @@ if (empty($data)) {
 Logger::log('board...');
 
 foreach ($data as $key => $item) {
+    $id = \src\Common\AbstractProcessor::separateId($key);
+//    $item = $config['products'][$id['pid']];
+    $store = $config['stores'][$item['sid']];
     $hasProfit = false;
+
     if (empty($item['customers'])) {
         echo '<p>Нет покупателей.</p>';
         continue;
@@ -43,6 +48,7 @@ foreach ($data as $key => $item) {
             '<tr bgcolor="#7fffd4" style="border: 1px solid green">
             <td><img src="%s">%s</td>
             <td></td>
+            <td>%s</td>
             <td>%s [%s]</td>
             <td align="right">%s</td>
             <td align="right">%s</td>
@@ -53,6 +59,7 @@ foreach ($data as $key => $item) {
             $item['name']
             . '</br> | <a target="_blank" href="/src/index.php?type=customer&pid=' . $key .'">upd customer</a> '
             . ' | <a target="_blank" href="/src/index.php?type=vendor&pid=' . $key .'">upd vendor</a>',
+            $store['city'],
             $customer['customer'],
             $customer['company'],
             $customer['count'],
@@ -95,6 +102,7 @@ foreach ($data as $key => $item) {
             '%s
         <td align="right">%s д.</td>
         <td></td>
+        <td>%s</td>
         <td>%s [%s]</td>
         <td align="right">%s</td>
         <td align="right">%s</td>
@@ -103,6 +111,7 @@ foreach ($data as $key => $item) {
     </tr>',
             $markStr,
             $vendor['delivery'],
+            $store['city'],
             $vendor['customer'],
             $vendor['company'],
             $vendor['count'],

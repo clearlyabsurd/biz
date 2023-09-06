@@ -9,14 +9,14 @@ class Processor extends AbstractProcessor
 {
     public function process()
     {
-        $pidObj = $this->getCurrentProductId('vendor');
+        $idObj = $this->getCurrentProductId('vendor');
 
-        if (!empty($pidObj)) {
+        if (!empty($idObj)) {
             $pages = 1;
             $response = [];
 
             for ($p = 1; $p <= $pages; $p++) {
-                $request = (new Request($this->di, $pidObj['pid'], $p))->send();
+                $request = (new Request($this->di, $idObj['id'], $p))->send();
                 $responseObj = new Response($this->di, $request);
                 $response = array_merge($response, $responseObj->prepareData());
 
@@ -29,21 +29,24 @@ class Processor extends AbstractProcessor
 
             if (empty($response)) {
                 Logger::log(
-                    sprintf('Vendor:: Товар %s [%s] не найден у поставщиков.',
-                        $this->di->config['products'][$pidObj['pid']]['name'],
-                        $pidObj['pid']
+                    sprintf('Vendor:: Товар %s [%s] (для магазина %s) не найден у поставщиков.',
+                        $this->di->config['products'][$idObj['pid']]['name'],
+                        $idObj['pid'],
+                        $idObj['sid'],
                     )
                 );
             }
 
-            if (empty($pidObj) || end($this->di->config['products']) === $pidObj['pid']) {
+            if (empty($idObj) || end($this->di->config['storeplaces']) === $idObj['id']) {
                 $complete = true;
             }
 
             return [
                 'code' => 0,
-                'pid' => $pidObj['pid'],
-                'file' => $pidObj['file'],
+                'id' => $idObj['id'],
+                'pid' => $idObj['pid'],
+                'sid' => $idObj['sid'],
+                'file' => $idObj['file'],
                 'complete' => $complete ?? false,
                 'response' => $response,
             ];
@@ -51,7 +54,6 @@ class Processor extends AbstractProcessor
 
         return array_filter([
             'code' => 1,
-            'pid' => $pidObj['pid'] ?? null,
             'complete' => true,
             'error' => 'Response is empty.',
         ]);
