@@ -44,19 +44,12 @@ while (true) {
             $stop = $response['complete'] ?? false;
             break;
         default:
-//            $filename = $_SERVER['DOCUMENT_ROOT'] .'/temp/customer/46.json';
-//            echo print_r([
-//                time() - filemtime($filename),
-//
-//                date("F d Y H:i:s.", filectime($filename))
-//            ], true);
             $app->getBoard();
             $stop = true;
             break;
     }
 
     if (time() >= $finishTime || $stop || $pid) {
-        Logger::log(('check flag: ') . ($stop ? 'true' : 'false'));
         break;
     }
 }
