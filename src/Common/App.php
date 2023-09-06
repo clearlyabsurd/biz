@@ -33,9 +33,9 @@ class App extends Container
         ]);
     }
 
-    public function customerProcess(?int $pid = null)
+    public function customerProcess(?string $id = null)
     {
-        $response = (new CustomerProcessor($this->di, $pid))->process();
+        $response = (new CustomerProcessor($this->di, $id))->process();
         // validate response
 
         if (isset($response['code']) && isset($response['file'])) {
@@ -45,9 +45,9 @@ class App extends Container
         return $response;
     }
 
-    public function vendorProcess(?int $pid = null)
+    public function vendorProcess(?string $id = null)
     {
-        $response = (new VendorProcessor($this->di, $pid))->process();
+        $response = (new VendorProcessor($this->di, $id))->process();
         // validate response
 
         if (isset($response['code']) && isset($response['file'])) {

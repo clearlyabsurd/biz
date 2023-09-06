@@ -9,13 +9,29 @@ abstract class AbstractProcessor
     /* @param Di $di */
     public $di;
 
+    /* @param ?string $id */
+    public $id;
+
     /* @param ?int $pid */
     public $pid;
 
-    public function __construct(Di $di, int $pid = null)
+    /* @param ?int $sid */
+    public $sid;
+
+    public function __construct(Di $di, string $id = null)
     {
         $this->di = $di;
-        $this->pid = $pid ?? null;
+
+        if ($id) {
+            if (preg_match('/\d+_\d+/', $id) === false) {
+                throw new \Exception();
+            }
+
+            $this->id = $id ?? null;
+            $ex = explode('_', $id);
+            $this->pid = (int) ($ex[1] ?? 0);
+            $this->sid = (int) ($ex[0] ?? 0);
+        }
     }
 
     abstract public function process();
@@ -24,26 +40,26 @@ abstract class AbstractProcessor
     {
         $config = $this->di->config;
 
-        if ($this->pid) {
-            $productIdFile = $_SERVER['DOCUMENT_ROOT'] . $config[$type]['temp_dir'] . $this->pid . '.json';
+        if ($this->id) {
+            $productIdFile = $_SERVER['DOCUMENT_ROOT'] . $config[$type]['temp_dir'] . $this->id . '.json';
 
-            return [
-                'file' => $productIdFile,
-                'pid' => (int) $this->pid,
-            ];
+            return array_merge(
+                ['file' => $productIdFile,],
+                self::separateId($this->id)
+            );
         }
 
-        foreach ($this->di->config['products'] as $key => $value) {
+        foreach ($this->di->config['storeplaces'] as $key) {
             $productIdFile = $_SERVER['DOCUMENT_ROOT'] . $config[$type]['temp_dir'] . $key . '.json';
 
             if (
                 !file_exists($productIdFile)
                 || (time() - filemtime($productIdFile) >= $config['platform']['life_time_temp_file'])
             ) {
-                return [
-                    'file' => $productIdFile,
-                    'pid' => (int) $key,
-                ];
+                return array_merge(
+                    ['file' => $productIdFile,],
+                    self::separateId($key)
+                );
             }
         }
 
@@ -86,5 +102,15 @@ abstract class AbstractProcessor
         }
 
         return $res;
+    }
+
+    public static function separateId(string $id): array
+    {
+        $ex = explode('_', $id);
+        return [
+            'id' => $id,
+            'pid' => (int) ($ex[1] ?? 0),
+            'sid' => (int) ($ex[0] ?? 0),
+        ];
     }
 }

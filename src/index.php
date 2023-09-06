@@ -26,30 +26,36 @@ while (true) {
 //    $request = $_SERVER['REQUEST_URI']; // ? safety?
 
     $type = (isset($_GET['type']) && is_string($_GET['type'])) ? $_GET['type'] : null;
-    $pid = (isset($_GET['pid']) && is_numeric($_GET['pid'])) ? $_GET['pid'] : null;
+    $id = (isset($_GET['id']) && is_numeric($_GET['id'])) ? $_GET['id'] : null;
 
-    switch ($type) {
-        case 'buyer':
-            $app->buyerProcess(['post' => $_POST, 'get' => $_GET]);
-            break;
-        case 'comparer':
-            $app->comparerProcess();
-            break;
-        case 'customer':
-            $response = $app->customerProcess($pid);
-            $stop = $response['complete'] ?? false;
-            break;
-        case 'vendor':
-            $response = $app->vendorProcess($pid);
-            $stop = $response['complete'] ?? false;
-            break;
-        default:
-            $app->getBoard();
-            $stop = true;
-            break;
+    try {
+        switch ($type) {
+            case 'buyer':
+                $app->buyerProcess(['post' => $_POST, 'get' => $_GET]);
+                break;
+            case 'comparer':
+                $app->comparerProcess();
+                break;
+            case 'customer':
+                $response = $app->customerProcess($id);
+                $stop = $response['complete'] ?? false;
+                break;
+            case 'vendor':
+                $response = $app->vendorProcess($id);
+                $stop = $response['complete'] ?? false;
+                break;
+            default:
+                $app->getBoard();
+                $stop = true;
+                break;
+        }
+    } catch (\Exception $e) {
+        Logger::log('Exception: ' . $e->getMessage());
+        $stop = true;
+        // надо ли убивать процесс?
     }
 
-    if (time() >= $finishTime || $stop || $pid) {
+    if (time() >= $finishTime || $stop || $id) {
         break;
     }
 }
