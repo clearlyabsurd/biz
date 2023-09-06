@@ -1,0 +1,119 @@
+<?php
+
+use src\Common\Helper\Logger;
+
+$data = $data ?? [];
+$config = self::getConfig();
+
+echo '<table border="0" cellpadding="1" cellspacing="1" style="width:70%;">
+    <tbody>
+        <tr bgcolor="green" style="border: 1px solid green; color: white; margin: 5px 5px">
+            <td>product</td>
+            <td></td>
+            <td>company</td>
+            <td>count</td>
+            <td>quality</td>
+            <td>price</td>
+            <td></td>
+        </tr>
+';
+
+if (empty($data)) {
+    echo '<p>Не удалось загрузить данные.</p>';
+}
+Logger::log('board...');
+
+foreach ($data as $key => $item) {
+    $hasProfit = false;
+    if (empty($item['customers'])) {
+        echo '<p>Нет покупателей.</p>';
+        continue;
+    }
+
+    if ($config['platform']['return_profit_only']
+        && $item['customers'][0]['price'] < $item['vendors'][0]['price']
+    ) {
+        // Не выводить потенциально не профитные товары
+        // (минимальная цена выше закупочной)
+        continue;
+    }
+
+    foreach ($item['customers'] as $customer) {
+        echo sprintf(
+            '<tr bgcolor="#7fffd4" style="border: 1px solid green">
+            <td><img src="%s">%s</td>
+            <td></td>
+            <td>%s [%s]</td>
+            <td align="right">%s</td>
+            <td align="right">%s</td>
+            <td align="right">%s</td>
+            <td align="right"></td>
+        </tr>',
+            $item['img'],
+            $item['name']
+            . '</br> | <a target="_blank" href="/src/index.php?type=customer&pid=' . $key .'">upd customer</a> '
+            . ' | <a target="_blank" href="/src/index.php?type=vendor&pid=' . $key .'">upd vendor</a>',
+            $customer['customer'],
+            $customer['company'],
+            $customer['count'],
+            $customer['quality'],
+            $customer['price'],
+        );
+
+
+        $customerPrice = $customer['price'];
+        $customerQ = $customer['quality'];
+        // Вывод только одного покупателя
+        break;
+    }
+
+    foreach ($item['vendors'] as $vendor) {
+        $hasProfit = false;
+        // Не выводить товары, дороже и хуже запрошенных
+        if (
+            $config['vendor']['skip_worse_products']
+            && $customerPrice <= $vendor['price']
+            && $customerQ >= $vendor['quality']
+        ) {
+            continue;
+        }
+
+        if ($customerPrice > $vendor['price'] && $customerQ < $vendor['quality']) {
+            $hasProfit = true;
+            $markStr = '<tr bgcolor="yellow" style="color: #000; border: 1px solid green">';
+        } elseif ($customerPrice > $vendor['price']) {
+            $markStr = '<tr bgcolor="#ffb6c1" style="color: #000; border: 1px solid green">';
+        } else {
+            $markStr = '<tr bgcolor="#f0ffff" style="border: 1px solid green">';
+        }
+
+        if ($hasProfit) {
+            $profitStr = '<a href="">Провернуть </br> сделку</a>';
+        }
+
+        echo sprintf(
+            '%s
+        <td align="right">%s д.</td>
+        <td></td>
+        <td>%s [%s]</td>
+        <td align="right">%s</td>
+        <td align="right">%s</td>
+        <td align="right">%s</td>
+        <td align="right">%s</td>
+    </tr>',
+            $markStr,
+            $vendor['delivery'],
+            $vendor['customer'],
+            $vendor['company'],
+            $vendor['count'],
+            $vendor['quality'],
+            $vendor['price'],
+            $hasProfit ? $profitStr : ''
+        );
+
+    }
+}
+
+echo '</tbody></table>';
+
+echo '<pre>';
