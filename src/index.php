@@ -26,7 +26,7 @@ while (true) {
 //    $request = $_SERVER['REQUEST_URI']; // ? safety?
 
     $type = (isset($_GET['type']) && is_string($_GET['type'])) ? $_GET['type'] : null;
-    $id = (isset($_GET['id']) && is_numeric($_GET['id'])) ? $_GET['id'] : null;
+    $id = $_GET['id'] ?? null;
 
     try {
         switch ($type) {

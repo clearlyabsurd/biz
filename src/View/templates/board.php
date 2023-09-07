@@ -49,19 +49,20 @@ foreach ($data as $key => $item) {
             <td><img src="%s">%s</td>
             <td></td>
             <td>%s</td>
-            <td>%s [%s]</td>
+            <td>%s (%s) [sid: %s]</td>
             <td align="right">%s</td>
             <td align="right">%s</td>
             <td align="right">%s</td>
             <td align="right"></td>
         </tr>',
             $item['img'],
-            $item['name']
-            . '</br> | <a target="_blank" href="/src/index.php?type=customer&pid=' . $key .'">upd customer</a> '
-            . ' | <a target="_blank" href="/src/index.php?type=vendor&pid=' . $key .'">upd vendor</a>',
+            $item['name'] . ' [' . $item['pid'] . ']' .  ' my sid: ' . $item['sid']
+            . '</br> | <a target="_blank" href="/src/index.php?type=customer&id=' . $key .'">upd customer</a> '
+            . ' | <a target="_blank" href="/src/index.php?type=vendor&id=' . $key .'">upd vendor</a>',
             $store['city'],
             $customer['customer'],
             $customer['company'],
+            $customer['customer_id'],
             $customer['count'],
             $customer['quality'],
             $customer['price'],
@@ -94,6 +95,11 @@ foreach ($data as $key => $item) {
             $markStr = '<tr bgcolor="#f0ffff" style="border: 1px solid green">';
         }
 
+        $goodPrice = '';
+        if ($customerPrice > ($vendor['price'] * (($config['vendor']['marked_price_less_over'] +100)/100))) {
+            $goodPrice = '<img src="/img/attention.png" width="25px">';
+        }
+
         if ($hasProfit) {
             $profitStr = '<a href="">Провернуть </br> сделку</a>';
         }
@@ -103,7 +109,7 @@ foreach ($data as $key => $item) {
         <td align="right">%s д.</td>
         <td></td>
         <td>%s</td>
-        <td>%s [%s]</td>
+        <td>%s (%s) [sid: %s]</td>
         <td align="right">%s</td>
         <td align="right">%s</td>
         <td align="right">%s</td>
@@ -114,10 +120,11 @@ foreach ($data as $key => $item) {
             $store['city'],
             $vendor['customer'],
             $vendor['company'],
+            $vendor['customer_id'] ?? '--',
             $vendor['count'],
             $vendor['quality'],
             $vendor['price'],
-            $hasProfit ? $profitStr : ''
+            $goodPrice . '' . ($hasProfit ? $profitStr : '')
         );
 
     }
