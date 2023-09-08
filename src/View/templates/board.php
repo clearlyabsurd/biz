@@ -132,7 +132,7 @@ v_sid=%s&v_count=%s&v_q=%s&v_price=%s&c_sid=%s&c_count=%s&c_q=%s&c_price=%s',
         <td align="right">%s</td>
         <td align="right">%s</td>
         <td align="right">%s</td>
-        <td align="left" valign="middle">%s</td>
+        <td align="left" valign="middle" style="width: 25px; padding-top: 1px;">%s</td>
     </tr>',
             $markStr,
             $vendor['delivery'],
