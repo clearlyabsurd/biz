@@ -46,12 +46,14 @@ abstract class AbstractRequest
             $this->getRequestOptions()
         );
 
+        Logger::log('SENDRESPONSE: data: ' . (string) ($response->getBody() ?? 'Null'));
+
         return (string) ($response->getBody() ?? 'Null');
     }
 
     public function getMethod(): string
     {
-        return 'GET';
+        return 'POST';
     }
 
     public function getRequestOptions(): array

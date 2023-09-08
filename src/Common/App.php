@@ -2,7 +2,7 @@
 
 namespace src\Common;
 
-use \src\Processing\Buyer\Processor as BuyerProcessor;
+use \src\Processing\Trader\Processor as TraderProcessor;
 use \src\Processing\Board\Processor as BoardProcessor;
 use \src\Processing\Customer\Processor as CustomerProcessor;
 use \src\Processing\Vendor\Processor as VendorProcessor;
@@ -22,9 +22,9 @@ class App extends Container
         ]);
     }
 
-    public function buyerProcess(array $data)
+    public function traderProcess(array $data)
     {
-        $response = (new BuyerProcessor($this->di, $data))->process();
+        $response = (new TraderProcessor($this->di, $data))->process();
         // validate response
 
         return json_encode([

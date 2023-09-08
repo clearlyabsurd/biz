@@ -15,7 +15,7 @@ echo '<table border="0" cellpadding="1" cellspacing="1" style="width:70%;">
             <td>count</td>
             <td>quality</td>
             <td>price</td>
-            <td></td>
+            <td width="200px"></td>
         </tr>
 ';
 
@@ -56,7 +56,7 @@ foreach ($data as $key => $item) {
             <td align="right"></td>
         </tr>',
             $item['img'],
-            $item['name'] . ' [' . $item['pid'] . ']' .  ' my sid: ' . $item['sid']
+            $item['name'] . ' [' . $item['pid'] . ']' .  ' my sid: <a target="_blank" href="https://bizmania.ru/units/warehouse/?id=' . $item['sid'] . '&tab=goods"/>' . $item['sid']
             . '</br> | <a target="_blank" href="/src/index.php?type=customer&id=' . $key .'">upd customer</a> '
             . ' | <a target="_blank" href="/src/index.php?type=vendor&id=' . $key .'">upd vendor</a>',
             $store['city'],
@@ -100,9 +100,28 @@ foreach ($data as $key => $item) {
             $goodPrice = '<img src="/img/attention.png" width="25px">';
         }
 
-        if ($hasProfit) {
-            $profitStr = '<a href="">Провернуть </br> сделку</a>';
-        }
+//        if ($hasProfit) {
+            $dealLink = sprintf(
+                '%sindex.php?type=trader&pid=%s&sid=%s&
+v_sid=%s&v_count=%s&v_q=%s&v_price=%s&c_sid=%s&c_count=%s&c_q=%s&c_price=%s',
+                $config['platform']['index_root'],
+                $item['pid'],
+                $item['sid'],
+                $vendor['customer_id'],
+                $vendor['count'],
+                $vendor['quality'],
+                $vendor['price'],
+                $customer['customer_id'],
+                $customer['count'],
+                $customer['quality'],
+                $customer['price'],
+            );
+            $dealStr = '<form action="' . $dealLink . '" method="post">';
+            $dealStr .= '<input name="count" size="3" /> шт. x  
+<input name="i" value="1" size="1" maxlength="2" width="20px" />
+<input type="submit" value="Go" />';
+            $dealStr .= '</form>';
+//        }
 
         echo sprintf(
             '%s
@@ -113,7 +132,7 @@ foreach ($data as $key => $item) {
         <td align="right">%s</td>
         <td align="right">%s</td>
         <td align="right">%s</td>
-        <td align="right">%s</td>
+        <td align="left" valign="middle">%s</td>
     </tr>',
             $markStr,
             $vendor['delivery'],
@@ -124,7 +143,8 @@ foreach ($data as $key => $item) {
             $vendor['count'],
             $vendor['quality'],
             $vendor['price'],
-            $goodPrice . '' . ($hasProfit ? $profitStr : '')
+            $dealStr
+//            $goodPrice . '' . ($hasProfit ? $dealStr : '')
         );
 
     }

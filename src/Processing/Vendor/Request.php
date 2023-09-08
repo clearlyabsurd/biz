@@ -26,11 +26,6 @@ class Request extends AbstractRequest
         );
     }
 
-    public function getMethod(): string
-    {
-        return 'POST';
-    }
-
     public function getOptions(): array
     {
         return [

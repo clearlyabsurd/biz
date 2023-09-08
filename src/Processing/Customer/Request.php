@@ -15,4 +15,9 @@ class Request extends AbstractRequest
             $this->pid
         );
     }
+
+    public function getMethod(): string
+    {
+        return 'GET';
+    }
 }

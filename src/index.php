@@ -30,8 +30,10 @@ while (true) {
 
     try {
         switch ($type) {
-            case 'buyer':
-                $app->buyerProcess(['post' => $_POST, 'get' => $_GET]);
+            case 'trader':
+                $app->traderProcess([$_REQUEST][0] ?? []);
+                $stop = true;
+                $redirect = true;
                 break;
             case 'comparer':
                 $app->comparerProcess();
@@ -62,6 +64,11 @@ while (true) {
 
 $timeCalc = microtime(true) - $_SERVER["REQUEST_TIME_FLOAT"];
 Logger::log("index :: Finished! (time: $timeCalc s.)");
+
+if ($redirect) {
+    Logger::log("index :: Redirect to " . '');
+}
+
 echo 'Finished!</br>';
 
 

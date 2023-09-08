@@ -1,6 +1,6 @@
 <?php
 
-namespace src\Processing\Buyer;
+namespace src\Processing\Trader;
 
 use src\Common\AbstractResponse;
 
