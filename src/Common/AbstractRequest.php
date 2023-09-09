@@ -46,8 +46,6 @@ abstract class AbstractRequest
             $this->getRequestOptions()
         );
 
-        Logger::log('SENDRESPONSE: data: ' . (string) ($response->getBody() ?? 'Null'));
-
         return (string) ($response->getBody() ?? 'Null');
     }
 
@@ -84,6 +82,4 @@ abstract class AbstractRequest
     }
 
     abstract public function getUrl(): string;
-
-
 }
