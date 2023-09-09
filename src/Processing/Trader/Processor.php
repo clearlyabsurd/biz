@@ -32,7 +32,7 @@ class Processor extends AbstractProcessor
             for ($i = 0; $i < $this->request['i']; $i++) {
                 $requestBuy = (new BuyRequest($this->di, $this->request))->send();
                 Logger::log('TraderProcessor: buy done. Response data' . json_encode($this->request));
-                sleep(1);
+//                sleep(1);
 
                 $requestSell = (new SellRequest($this->di, $this->request))->send();
                 Logger::log('TraderProcessor: sell done. Response data' . json_encode($this->request));
