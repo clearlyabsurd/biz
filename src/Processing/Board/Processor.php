@@ -12,6 +12,7 @@ class Processor extends AbstractProcessor
         $res = $this->getCustomersAndVendorsData();
 
         if (empty($res)) {
+            ViewEngine::render($res, 'template');
             return [
                 'code' => 1,
                 'error' => 'Response is empty.',

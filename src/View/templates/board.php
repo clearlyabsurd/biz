@@ -26,7 +26,6 @@ Logger::log('board...');
 
 foreach ($data as $key => $item) {
     $id = \src\Common\AbstractProcessor::separateId($key);
-//    $item = $config['products'][$id['pid']];
     $store = $config['stores'][$item['sid']];
     $hasProfit = false;
 
@@ -68,7 +67,6 @@ foreach ($data as $key => $item) {
             $customer['price'],
         );
 
-
         $customerPrice = $customer['price'];
         $customerQ = $customer['quality'];
         // Вывод только одного покупателя
@@ -87,12 +85,15 @@ foreach ($data as $key => $item) {
         }
 
         if ($customerPrice > $vendor['price'] && $customerQ < $vendor['quality']) {
+            // Готовые сделки
             $hasProfit = true;
             $markStr = '<tr bgcolor="yellow" style="color: #000; border: 1px solid green">';
         } elseif ($customerPrice > $vendor['price']) {
+            // Дешевые товары, с худшим качеством
             $markStr = '<tr bgcolor="#ffb6c1" style="color: #000; border: 1px solid green">';
         } else {
-            $markStr = '<tr bgcolor="#f0ffff" style="border: 1px solid green">';
+            // Дорогие товары с лучшим качеством
+            $markStr = '<tr bgcolor="#f0ffff" style="border: 1px solid green;">';
         }
 
         $goodPrice = '';
@@ -143,8 +144,8 @@ v_sid=%s&v_count=%s&v_q=%s&v_price=%s&c_sid=%s&c_count=%s&c_q=%s&c_price=%s',
             $vendor['count'],
             $vendor['quality'],
             $vendor['price'],
-            $dealStr
-//            $goodPrice . '' . ($hasProfit ? $dealStr : '')
+//            $dealStr
+            ($hasProfit ? $dealStr : '')
         );
 
     }
