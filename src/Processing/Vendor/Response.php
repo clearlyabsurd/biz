@@ -22,14 +22,14 @@ class Response extends AbstractResponse
         $result = [];
 
         for ($i = 0; $i < count($customers[1]); $i++) {
-            $deliveryItem = (int) trim($delivery[1][$i]);
+            $deliveryItem = (int) (trim($delivery[1][$i] ?? 0));
 
             if ($deliveryItem <= 0) {
                 $result[] = [
                     'customer' => $customers[1][$i],
                     'customer_id' => $customersId[1][$i],
-                    'company' => $company[1][$i],
-                    'city' => $city[1][$i],
+                    'company' => $company[1][$i] ?? '',
+                    'city' => $city[1][$i] ?? '',
                     'count' => (int) preg_replace('/\D/','', $count[1][$i]),
                     'quality' => (float) trim($quality[1][$i]),
                     'delivery' => $deliveryItem,
